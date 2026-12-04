@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tttech.ttfuel",
+      "sha256_cert_fingerprints": [
+        "PLACEHOLDER:REPLACE_WITH_TT_FUEL_RELEASE_SIGNING_CERT_SHA256"
+      ]
+    }
+  }
+]

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Reset your TT Fuel password</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <!--
+      Fallback for a Password Reset Link (owners only). Normally Android opens
+      TT Fuel straight from the link (App Links, see /.well-known/assetlinks.json)
+      and this page never shows. It shows when the app is not installed, or the
+      link was opened somewhere that skips App Links.
+
+      The token stays on this device: this page makes no network requests with
+      it, never displays it, loads no third-party scripts, and is served with
+      Referrer-Policy: no-referrer (vercel.json).
+    -->
+    <header class="site-header">
+      <a class="brand" href="/ttfuel/">
+        <img class="brand-logo" src="/assets/logos/ttfuel.png" alt="TT Fuel logo" />
+        <span class="brand-text">TT Fuel</span>
+      </a>
+    </header>
+
+    <main class="page-shell legal-layout">
+      <article class="legal-card" id="reset-ready">
+        <h1>Reset your password</h1>
+        <p>
+          Open TT Fuel on this phone to create a new password. The link works
+          once and expires, so use it soon.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" id="open-app" href="/ttfuel/#download">Open TT Fuel</a>
+          <a class="button secondary" href="/ttfuel/#download">Download TT Fuel</a>
+        </div>
+        <h2>Nothing happens?</h2>
+        <ul>
+          <li>Open this link on the Android phone where TT Fuel is installed.</li>
+          <li>If TT Fuel is not installed, download it, then tap the link in your email again.</li>
+          <li>If the link has expired, request a new one from the TT Fuel sign-in screen.</li>
+        </ul>
+      </article>
+
+      <article class="legal-card" id="reset-invalid" hidden>
+        <h1>This link is incomplete</h1>
+        <p>
+          The password reset link is missing part of its address. Tap the link
+          in your email again, or request a new one from the TT Fuel sign-in
+          screen.
+        </p>
+        <p>
+          Managers: ask your company's owner to set a new password for you.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <a href="/ttfuel/">TT Fuel</a>
+        <a href="/ttfuel/privacy-and-policy/">Privacy Policy</a>
+      </nav>
+    </footer>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (!params.get("token")) {
+          document.getElementById("reset-ready").hidden = true;
+          document.getElementById("reset-invalid").hidden = false;
+          return;
+        }
+        // Android intent link: opens TT Fuel at this same URL, or falls back
+        // to the download section when the app is not installed.
+        var fallback = window.location.origin + "/ttfuel/#download";
+        var intent =
+          "intent://" + window.location.host + window.location.pathname +
+          window.location.search +
+          "#Intent;scheme=https;package=com.tttech.ttfuel;" +
+          "S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+        document.getElementById("open-app").href = intent;
+        // Drop the token from the address bar and browser history.
+        window.history.replaceState(null, "", window.location.pathname);
+      })();
+    </script>
+  </body>
+</html>
