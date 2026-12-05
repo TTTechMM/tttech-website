@@ -381,16 +381,6 @@ a:hover {
 
 /* TTTech additions */
 
-.wordmark {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-
-.wordmark span {
-  color: var(--primary);
-}
-
 .button[aria-disabled="true"] {
   background: var(--border);
   color: var(--muted);
