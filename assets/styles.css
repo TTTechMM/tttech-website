@@ -1,15 +1,49 @@
 :root {
   color-scheme: light;
-  --bg: #f4f7f6;
   --surface: #ffffff;
+  --max-width: 1100px;
+
+  /* TTTech: violet, kept apart from TT Fuel blue and TT Voucher green */
+  --bg: #f6f5fa;
+  --bg-top: #faf9fd;
+  --surface-soft: #f3f0fa;
+  --tint: #ece6fa;
+  --text: #1e1b2e;
+  --text-soft: #2e2a40;
+  --muted: #5f5a75;
+  --primary: #6d28d9;
+  --primary-dark: #5b21b6;
+  --border: #e4e0f0;
+  --shadow: 0 18px 48px rgba(30, 27, 46, 0.08);
+}
+
+/* Each app's pages, and its card on the home page, use the app's own colour. */
+.theme-ttfuel {
+  --bg: #f4f6f9;
+  --bg-top: #f7f9fc;
+  --surface-soft: #eef3f9;
+  --tint: #e3ecf7;
+  --text: #13253a;
+  --text-soft: #24364b;
+  --muted: #566579;
+  --primary: #16569c;
+  --primary-dark: #10457f;
+  --border: #d9e2ec;
+  --shadow: 0 18px 48px rgba(19, 37, 58, 0.08);
+}
+
+.theme-ttvoucher {
+  --bg: #f4f7f6;
+  --bg-top: #f6faf8;
   --surface-soft: #eef5f2;
+  --tint: #e6f4ed;
   --text: #17312a;
+  --text-soft: #26453c;
   --muted: #597068;
   --primary: #00875a;
   --primary-dark: #006f4a;
   --border: #d9e5df;
   --shadow: 0 18px 48px rgba(23, 49, 42, 0.08);
-  --max-width: 1100px;
 }
 
 * {
@@ -23,7 +57,7 @@ html {
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(180deg, #f6faf8 0%, #f4f7f6 100%);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
   color: var(--text);
   line-height: 1.6;
 }
@@ -152,7 +186,7 @@ a:hover {
 
 .hero-panel {
   padding: 28px;
-  background: linear-gradient(160deg, #ffffff 0%, #eef7f2 100%);
+  background: linear-gradient(160deg, var(--surface) 0%, var(--tint) 100%);
 }
 
 .hero-panel h2 {
@@ -216,7 +250,7 @@ a:hover {
   gap: 24px;
   margin: 24px 0 0;
   padding: 28px 32px;
-  background: linear-gradient(135deg, #ffffff 0%, #e6f4ed 100%);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--tint) 100%);
   border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: var(--shadow);
@@ -283,7 +317,7 @@ a:hover {
 
 .legal-card p,
 .legal-card li {
-  color: #26453c;
+  color: var(--text-soft);
 }
 
 .page-banner {
