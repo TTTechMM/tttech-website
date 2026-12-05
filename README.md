@@ -1,12 +1,12 @@
-# TTTech Website
+# TT Tech Website
 
-The public static site for TTTech and its two apps, TT Fuel and TT Voucher. Plain HTML and CSS: no build step, no framework.
+The public static site for TT Tech and its two apps, TT Fuel and TT Voucher. Plain HTML and CSS: no build step, no framework.
 
 ## Pages
 
 | Path | Page |
 |---|---|
-| `/` | TTTech home: both apps and contact |
+| `/` | TT Tech home: both apps and contact |
 | `/ttfuel/` | TT Fuel overview and APK download (placeholder until a signed APK exists) |
 | `/ttfuel/privacy-and-policy/` | TT Fuel privacy policy (**draft**, needs review before release) |
 | `/ttfuel/terms-and-conditions/` | TT Fuel terms (**draft**, needs review before release) |

@@ -1,6 +1,6 @@
 # tttech-website
 
-Static public site for TTTech, TT Fuel and TT Voucher, deployed on Vercel. See `README.md` for pages and placeholders.
+Static public site for TT Tech, TT Fuel and TT Voucher, deployed on Vercel. See `README.md` for pages and placeholders.
 
 - Plain HTML and CSS, no build step. Every page carries its own header and footer markup: change them on every page of that section.
 - Link with root paths (`/ttfuel/...`), never relative ones.

@@ -3,7 +3,7 @@
   --surface: #ffffff;
   --max-width: 1100px;
 
-  /* TTTech: slate (#364963), a muted parent brand beside TT Fuel blue and TT Voucher green */
+  /* TT Tech: slate (#364963), a muted parent brand beside TT Fuel blue and TT Voucher green */
   --bg: #f5f6f8;
   --bg-top: #f9fafb;
   --surface-soft: #eff2f6;
@@ -379,7 +379,7 @@ a:hover {
   }
 }
 
-/* TTTech additions */
+/* TT Tech additions */
 
 .button[aria-disabled="true"] {
   background: var(--border);
