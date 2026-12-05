@@ -3,18 +3,18 @@
   --surface: #ffffff;
   --max-width: 1100px;
 
-  /* TTTech: graphite, a neutral parent brand beside TT Fuel blue and TT Voucher green */
-  --bg: #f5f6f7;
+  /* TTTech: slate (#364963), a muted parent brand beside TT Fuel blue and TT Voucher green */
+  --bg: #f5f6f8;
   --bg-top: #f9fafb;
-  --surface-soft: #f1f3f5;
-  --tint: #eceef1;
-  --text: #111827;
-  --text-soft: #273142;
-  --muted: #5b6472;
-  --primary: #1f2937;
-  --primary-dark: #111827;
-  --border: #e3e6ea;
-  --shadow: 0 18px 48px rgba(17, 24, 39, 0.08);
+  --surface-soft: #eff2f6;
+  --tint: #e8ecf2;
+  --text: #1a2433;
+  --text-soft: #2c3a4e;
+  --muted: #5a6678;
+  --primary: #364963;
+  --primary-dark: #2a3a50;
+  --border: #dfe4eb;
+  --shadow: 0 18px 48px rgba(26, 36, 51, 0.08);
 }
 
 /* Each app's pages, and its card on the home page, use the app's own colour. */
