@@ -3,18 +3,18 @@
   --surface: #ffffff;
   --max-width: 1100px;
 
-  /* TTTech: violet, kept apart from TT Fuel blue and TT Voucher green */
-  --bg: #f6f5fa;
-  --bg-top: #faf9fd;
-  --surface-soft: #f3f0fa;
-  --tint: #ece6fa;
-  --text: #1e1b2e;
-  --text-soft: #2e2a40;
-  --muted: #5f5a75;
-  --primary: #6d28d9;
-  --primary-dark: #5b21b6;
-  --border: #e4e0f0;
-  --shadow: 0 18px 48px rgba(30, 27, 46, 0.08);
+  /* TTTech: graphite, a neutral parent brand beside TT Fuel blue and TT Voucher green */
+  --bg: #f5f6f7;
+  --bg-top: #f9fafb;
+  --surface-soft: #f1f3f5;
+  --tint: #eceef1;
+  --text: #111827;
+  --text-soft: #273142;
+  --muted: #5b6472;
+  --primary: #1f2937;
+  --primary-dark: #111827;
+  --border: #e3e6ea;
+  --shadow: 0 18px 48px rgba(17, 24, 39, 0.08);
 }
 
 /* Each app's pages, and its card on the home page, use the app's own colour. */
