@@ -34,6 +34,10 @@ Then open http://localhost:3000. Python doesn't apply `vercel.json`, so headers 
 2. Root Directory: the repo root. Framework preset: `Other`. No build command, no output directory.
 3. Deploy, then attach the domain.
 
+### The TT Fuel Web App
+
+The TT Fuel page (`#web-app-open`) and the reset page (`#open-web-app`) link to the Web App at `https://ttfuel-app.vercel.app`, its own Vercel project deployed from `ttfuel_app`. If its address changes, change both links and ttfuel-api's `CORS_ORIGINS` together.
+
 ### Placeholders to fill in
 
 The site runs on its Vercel address, `tttech-website-yvzi.vercel.app`, with no custom domain. TT Fuel's App Links intent filter (`ttfuel_app`, prod manifest) and `PASSWORD_RESET_URL` in ttfuel-api's `.env` both use it, so change all three together if it ever changes; the app then needs a new build. `.well-known/assetlinks.json` holds the SHA-256 of TT Fuel's release signing certificate (`keytool -list -v -keystore <release.jks>`); add Play's app signing key there too if the app goes on Google Play.
@@ -41,7 +45,6 @@ The site runs on its Vercel address, `tttech-website-yvzi.vercel.app`, with no c
 | Placeholder | Where | Replace with |
 |---|---|---|
 | TT Fuel APK | `ttfuel/index.html` download card | Put the signed prod APK at `ttfuel/assets/apks/ttfuel-v1-0-0.apk`, then follow the comment beside the button |
-| TT Fuel Web App address | `ttfuel/index.html` (`#web-app-open`) and `ttfuel/reset-password/index.html` (`#open-web-app`) | The Web App's real address once deployed (`ttfuel-app.vercel.app` is the planned Vercel name). Keep it in step with ttfuel-api's `CORS_ORIGINS` |
 
 Check the App Links file with Google's Statement List tester: https://developers.google.com/digital-asset-links/tools/generator. It must answer at `https://tttech-website-yvzi.vercel.app/.well-known/assetlinks.json` with no redirect.
 
