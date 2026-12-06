@@ -7,11 +7,11 @@ The public static site for TT Tech and its two apps, TT Fuel and TT Voucher. Pla
 | Path | Page |
 |---|---|
 | `/` | TT Tech home: both apps and contact |
-| `/ttfuel/` | TT Fuel overview and APK download (placeholder until a signed APK exists) |
+| `/ttfuel/` | TT Fuel overview, APK download (placeholder until a signed APK exists) and a link to the Web App |
 | `/ttfuel/privacy-and-policy/` | TT Fuel privacy policy |
 | `/ttfuel/terms-and-conditions/` | TT Fuel terms |
 | `/ttfuel/data-deletion/` | TT Fuel company data deletion request |
-| `/ttfuel/reset-password/` | Fallback page for a Password Reset Link when the app does not open by itself |
+| `/ttfuel/reset-password/` | Fallback page for a Password Reset Link when the app does not open by itself; on an iPhone or a computer it offers only "Reset in your browser" (the Web App) |
 | `/ttvoucher/` | TT Voucher overview and APK download |
 | `/ttvoucher/privacy-and-policy/` | TT Voucher privacy policy |
 | `/ttvoucher/terms-and-conditions/` | TT Voucher terms |
@@ -41,6 +41,7 @@ The site runs on its Vercel address, `tttech-website-yvzi.vercel.app`, with no c
 | Placeholder | Where | Replace with |
 |---|---|---|
 | TT Fuel APK | `ttfuel/index.html` download card | Put the signed prod APK at `ttfuel/assets/apks/ttfuel-v1-0-0.apk`, then follow the comment beside the button |
+| TT Fuel Web App address | `ttfuel/index.html` (`#web-app-open`) and `ttfuel/reset-password/index.html` (`#open-web-app`) | The Web App's real address once deployed (`ttfuel-app.vercel.app` is the planned Vercel name). Keep it in step with ttfuel-api's `CORS_ORIGINS` |
 
 Check the App Links file with Google's Statement List tester: https://developers.google.com/digital-asset-links/tools/generator. It must answer at `https://tttech-website-yvzi.vercel.app/.well-known/assetlinks.json` with no redirect.
 
