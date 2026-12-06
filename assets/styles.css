@@ -157,6 +157,11 @@ a:hover {
   gap: 12px;
 }
 
+/* `hidden` wins over the display of .button and friends. */
+[hidden] {
+  display: none !important;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

@@ -31,6 +31,7 @@
         <div class="download-info">
           <h2 id="download-title">Download TT Fuel</h2>
           <p class="download-meta">Version 1.0.0 &middot; APK &middot; Coming soon</p>
+          <p class="download-note">On an iPhone or a computer? Open TT Fuel in your browser.</p>
         </div>
         <!--
           Placeholder until the signed prod APK exists. To go live:
@@ -49,6 +50,17 @@
         >
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Download APK
+        </a>
+        <!--
+          The Web App. Its address is also on /ttfuel/reset-password/ and in
+          ttfuel-api's CORS_ORIGINS: change them together.
+        -->
+        <a
+          id="web-app-open"
+          class="button secondary download-button"
+          href="https://ttfuel-app.vercel.app/"
+        >
+          Open TT Fuel in your browser
         </a>
       </section>
 

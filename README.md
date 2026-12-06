@@ -7,11 +7,11 @@ The public static site for TT Tech and its two apps, TT Fuel and TT Voucher. Pla
 | Path | Page |
 |---|---|
 | `/` | TT Tech home: both apps and contact |
-| `/ttfuel/` | TT Fuel overview and APK download (placeholder until a signed APK exists) |
+| `/ttfuel/` | TT Fuel overview, APK download (placeholder until a signed APK exists) and a link to the Web App |
 | `/ttfuel/privacy-and-policy/` | TT Fuel privacy policy |
 | `/ttfuel/terms-and-conditions/` | TT Fuel terms |
 | `/ttfuel/data-deletion/` | TT Fuel company data deletion request |
-| `/ttfuel/reset-password/` | Fallback page for a Password Reset Link when the app does not open by itself |
+| `/ttfuel/reset-password/` | Fallback page for a Password Reset Link when the app does not open by itself; on an iPhone or a computer it offers only "Reset in your browser" (the Web App) |
 | `/ttvoucher/` | TT Voucher overview and APK download |
 | `/ttvoucher/privacy-and-policy/` | TT Voucher privacy policy |
 | `/ttvoucher/terms-and-conditions/` | TT Voucher terms |
@@ -33,6 +33,10 @@ Then open http://localhost:3000. Python doesn't apply `vercel.json`, so headers 
 1. Import `TTTechMM/tttech-website` as a new Vercel project.
 2. Root Directory: the repo root. Framework preset: `Other`. No build command, no output directory.
 3. Deploy, then attach the domain.
+
+### The TT Fuel Web App
+
+The TT Fuel page (`#web-app-open`) and the reset page (`#open-web-app`) link to the Web App at `https://ttfuel-app.vercel.app`, its own Vercel project deployed from `ttfuel_app`. If its address changes, change both links and ttfuel-api's `CORS_ORIGINS` together.
 
 ### Placeholders to fill in
 

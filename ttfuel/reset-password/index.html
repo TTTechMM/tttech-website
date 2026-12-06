@@ -13,12 +13,14 @@
     <!--
       Fallback for a Password Reset Link (owners only). Normally Android opens
       TT Fuel straight from the link (App Links, see /.well-known/assetlinks.json)
-      and this page never shows. It shows when the app is not installed, or the
-      link was opened somewhere that skips App Links.
+      and this page never shows. It shows when the app is not installed, the
+      link was opened somewhere that skips App Links, or on an iPhone or a
+      computer, where "Reset in your browser" opens the Web App instead.
 
-      The token stays on this device: this page makes no network requests with
-      it, never displays it, loads no third-party scripts, and is served with
-      Referrer-Policy: no-referrer (vercel.json).
+      This page makes no network requests with the token, never displays it,
+      loads no third-party scripts, and is served with Referrer-Policy:
+      no-referrer (vercel.json). The token leaves only in the Web App link,
+      when the owner taps it.
     -->
     <header class="site-header">
       <a class="brand" href="/ttfuel/">
@@ -31,17 +33,28 @@
       <article class="legal-card" id="reset-ready">
         <h1>Reset your password</h1>
         <p>
-          Open TT Fuel on this phone to create a new password. The link works
-          once and expires, so use it soon.
+          Create a new password in TT Fuel. The link works once and expires,
+          so use it soon.
         </p>
+        <!--
+          Android: the Android app first. Everywhere else (iPhone, computer):
+          the Web App, which the script below makes the only button.
+          The Web App's address is also in /ttfuel/ and ttfuel-api's
+          CORS_ORIGINS: change them together.
+        -->
         <div class="hero-actions">
           <a class="button primary" id="open-app" href="/ttfuel/#download">Open TT Fuel</a>
-          <a class="button secondary" href="/ttfuel/#download">Download TT Fuel</a>
+          <a class="button secondary" id="download-app" href="/ttfuel/#download">Download TT Fuel</a>
+          <a class="button secondary" id="open-web-app" href="https://ttfuel-app.vercel.app/">Reset in your browser</a>
         </div>
         <h2>Nothing happens?</h2>
-        <ul>
-          <li>Open this link on the Android phone where TT Fuel is installed.</li>
+        <ul id="help-android">
+          <li>Open this link on the Android phone where TT Fuel is installed, or use Reset in your browser.</li>
           <li>If TT Fuel is not installed, download it, then tap the link in your email again.</li>
+          <li>If the link has expired, request a new one from the TT Fuel sign-in screen.</li>
+        </ul>
+        <ul id="help-browser" hidden>
+          <li>Reset in your browser opens TT Fuel in this browser, where you set the new password.</li>
           <li>If the link has expired, request a new one from the TT Fuel sign-in screen.</li>
         </ul>
       </article>
@@ -74,6 +87,27 @@
           document.getElementById("reset-invalid").hidden = false;
           return;
         }
+        var token = params.get("token");
+
+        // The Web App's reset screen, with the token. This is the only place
+        // the token goes, and only when the owner taps it, as with the email
+        // link itself; nothing is sent from this page.
+        var webApp = document.getElementById("open-web-app");
+        webApp.href =
+          new URL("/ttfuel/reset-password", webApp.href).href +
+          "?token=" + encodeURIComponent(token);
+
+        if (!/Android/i.test(navigator.userAgent)) {
+          // No Android app here (iPhone, computer): the Web App only.
+          document.getElementById("open-app").hidden = true;
+          document.getElementById("download-app").hidden = true;
+          webApp.classList.replace("secondary", "primary");
+          document.getElementById("help-android").hidden = true;
+          document.getElementById("help-browser").hidden = false;
+          window.history.replaceState(null, "", window.location.pathname);
+          return;
+        }
+
         // Android intent link: opens TT Fuel at this same URL, or falls back
         // to the download section when the app is not installed.
         var fallback = window.location.origin + "/ttfuel/#download";
