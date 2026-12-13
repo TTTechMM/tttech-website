@@ -40,13 +40,13 @@ The TT Fuel page (`#web-app-open`) and the reset page (`#open-web-app`) link to 
 
 ### Placeholders to fill in
 
-The site runs on its Vercel address, `tttech-website-yvzi.vercel.app`, with no custom domain. TT Fuel's App Links intent filter (`ttfuel_app`, prod manifest) and `PASSWORD_RESET_URL` in ttfuel-api's `.env` both use it, so change all three together if it ever changes; the app then needs a new build. `.well-known/assetlinks.json` holds the SHA-256 of TT Fuel's release signing certificate (`keytool -list -v -keystore <release.jks>`); add Play's app signing key there too if the app goes on Google Play.
+The site runs on its custom domain, `tttech-myanmar.com`. TT Fuel's App Links intent filter (`ttfuel_app`, prod manifest), its Android download link (`ttfuel_app`, `lib/features/web/use_android_app_screen.dart`) and `PASSWORD_RESET_URL` in ttfuel-api's `.env` all use it, so change them together if it ever changes; the app then needs a new build. `.well-known/assetlinks.json` holds the SHA-256 of TT Fuel's release signing certificate (`keytool -list -v -keystore <release.jks>`); add Play's app signing key there too if the app goes on Google Play.
 
 | Placeholder | Where | Replace with |
 |---|---|---|
 | TT Fuel APK | `ttfuel/index.html` download card | Put the signed prod APK at `ttfuel/assets/apks/ttfuel-v1-0-0.apk`, then follow the comment beside the button |
 
-Check the App Links file with Google's Statement List tester: https://developers.google.com/digital-asset-links/tools/generator. It must answer at `https://tttech-website-yvzi.vercel.app/.well-known/assetlinks.json` with no redirect.
+Check the App Links file with Google's Statement List tester: https://developers.google.com/digital-asset-links/tools/generator. It must answer at `https://tttech-myanmar.com/.well-known/assetlinks.json` with no redirect.
 
 ## Updating
 
