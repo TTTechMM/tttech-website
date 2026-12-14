@@ -8,6 +8,7 @@ The public static site for TT Tech and its two apps, TT Fuel and TT Voucher. Pla
 |---|---|
 | `/` | TT Tech home: both apps and contact |
 | `/ttfuel/` | TT Fuel overview, APK download (placeholder until a signed APK exists) and a link to the Web App |
+| `/ttfuel/version.json` | Latest Android version of TT Fuel, read by the installed app (see "Updating") |
 | `/ttfuel/privacy-and-policy/` | TT Fuel privacy policy |
 | `/ttfuel/terms-and-conditions/` | TT Fuel terms |
 | `/ttfuel/data-deletion/` | TT Fuel company data deletion request |
@@ -51,4 +52,5 @@ Check the App Links file with Google's Statement List tester: https://developers
 ## Updating
 
 - New APK version: add the file under `<app>/assets/apks/`, update the download link, the `download` attribute and the version text on that app's page.
+- TT Fuel only: in the same commit, set `version` and `build_number` in `ttfuel/version.json` to the APK's (`version: 1.0.0+2` in `ttfuel_app/pubspec.yaml` is version `1.0.0`, build number `2`). Installed Android apps read it to offer the update, so never raise it before the APK is there.
 - Legal pages: each app has its own. Update the "effective as of" date when the text changes.
